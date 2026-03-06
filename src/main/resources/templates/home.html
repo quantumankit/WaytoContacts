@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Smart Contacts</title>
+
+    <style>
+        .container {
+            max-width: 800px;
+            margin: auto;
+            padding: 20px;
+            background: #f4f4f4;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1 th:text="${title}">Fights</h1>
+<p> Work : <span th:text="${work}">Work</span></p>
+<p th:text="${message}">Work</p>
+<p th:text="${description}">Manage your contacts easily.</p>
+<p th:text="${githubRepo}">Follow me on GitHub!</p>
+
+</div>
+
+</body>
+</html>
