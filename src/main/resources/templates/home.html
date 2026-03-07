@@ -4,6 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <title>Smart Contacts</title>
+    <link href="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.css" rel="stylesheet" />
+    <link rel="stylesheet" data-th-href="@{'css/output.css'}" />
 
     <style>
         .container {
@@ -17,15 +19,17 @@
 
 <body>
 
-<div class="container">
+<div class="bg-gray-200 w-1/2 p-4 mx-auto mt-4">
 
 <h1 th:text="${title}">Fights</h1>
-<p> Work : <span th:text="${work}">Work</span></p>
-<p th:text="${message}">Work</p>
-<p th:text="${description}">Manage your contacts easily.</p>
-<p th:text="${githubRepo}">Follow me on GitHub!</p>
+<p class="text-lg"><span th:text="${work}">Work</span></p>
+<p class="text-lg" th:text="${message}">Work</p>
+<p class="text-lg" th:text="${description}">Manage your contacts easily.</p>
+<p class="text-lg"> Follow me on GitHub: <a class="text-blue-500 hover:underline" th:href="${githubRepo}" th:text="${githubRepo}">GitHub Repository</a></p>
 
 </div>
 
+
+<script src="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.js"></script>
 </body>
 </html>
