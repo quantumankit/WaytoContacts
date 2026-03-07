@@ -1,4 +1,6 @@
-package com.smartcontacts.controllers;
+package com.smartcontacts.smartcontacts.controllers;
+
+
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -21,12 +23,11 @@ public class PageController {
         return "home";    
     }
 
-    // about route 
-
+    // about route
     @RequestMapping("/about")
     public String aboutPage(Model model) {
-        model.addAttribute("title", true);
         System.out.println("About page handler");
+        model.addAttribute("title", "About Page");
         return "about";
     }
 
@@ -34,8 +35,7 @@ public class PageController {
     @RequestMapping("/services")
     public String servicesPage(Model model) {   
         System.out.println("Services page handler");
+        model.addAttribute("title", "Services Page");
         return "services";
     }
 }
-
-

@@ -1,28 +1,14 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<head>
-    <title>About</title>
-</head>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{base :: parent(~{::section})}">
 
 <body>
 
-<h1>This is the about page of Smart Contacts</h1>
-
-<div class="host-tag"
- th:replace="${isLoggedin} ? ~{base :: parent(~{::section})} : ~{base :: test(~{::#})}"
- >
-    <section>
-        <h1>User is logged in</h1>
-        <h2>Dynamic Content</h2>
-        <p>This content is displayed because the 'title' variable is present in the model.    
-        </p>
-        <buttion>Click on Dynamic Content</buttion>
-    </section>
-
-    <section id="not_logged_in"> 
-        <h1>User is not logged in</h1>
-        </section>
-</div>
+<section>
+    <h2>About Page</h2>
+    <p>This is about page</p>
+</section>
 
 </body>
 </html>
