@@ -25,13 +25,8 @@ public class PageController {
 
     @RequestMapping("/about")
     public String aboutPage(Model model) {
-
+        model.addAttribute("title", true);
         System.out.println("About page handler");
-
-        model.addAttribute("message", "This is the about page of Smart Contacts.");
-        model.addAttribute("title", "About Us");
-        model.addAttribute("description", "Learn more about Smart Contacts.");
-
         return "about";
     }
 
@@ -39,11 +34,8 @@ public class PageController {
     @RequestMapping("/services")
     public String servicesPage(Model model) {   
         System.out.println("Services page handler");
-
-        model.addAttribute("message", "Our services include contact management, reminders, and more.");
-        model.addAttribute("title", "Our Services");
-        model.addAttribute("description", "Discover the services we offer.");
-
         return "services";
     }
 }
+
+

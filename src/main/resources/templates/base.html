@@ -1,8 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
 <div class="parent-fragment" th:fragment="parent(content)">
     <h1>Parent Fragment</h1>
     <p>This is the parent fragment that can be included in other templates.</p>
 
-    <!-- Dynamic content will come here -->
     <div th:replace="${content}"></div>
-
 </div>
+
+<div th:fragment="test(content)">
+    <div th:replace="${content}"></div>
+</div>
+
+</body>
+</html>

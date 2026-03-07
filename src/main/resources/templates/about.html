@@ -1,24 +1,28 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <meta charset="utf-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <title></title>
-        <meta name="description" content="">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <link rel="stylesheet" href="">
-    </head>
-    <body>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>About</title>
+</head>
 
-        <h1> This is the about page of the Smart Contacts application.</h1>
-        <p> Here you can find information about the application and its features.</p>
-        <hr />
-        <!-- Include the parent fragment -->
-        <div class="host-tag"  th:replace="~{base :: parent(~{::p})}">
-            <p> this is dynamic content </p>
-        </div>
+<body>
 
-        
-        <script src="" async defer></script>
-    </body>
+<h1>This is the about page of Smart Contacts</h1>
+
+<div class="host-tag"
+ th:replace="${isLoggedin} ? ~{base :: parent(~{::section})} : ~{base :: test(~{::#})}"
+ >
+    <section>
+        <h1>User is logged in</h1>
+        <h2>Dynamic Content</h2>
+        <p>This content is displayed because the 'title' variable is present in the model.    
+        </p>
+        <buttion>Click on Dynamic Content</buttion>
+    </section>
+
+    <section id="not_logged_in"> 
+        <h1>User is not logged in</h1>
+        </section>
+</div>
+
+</body>
 </html>
