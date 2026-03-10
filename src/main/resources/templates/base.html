@@ -11,12 +11,30 @@
 </head>
 
 <body>
+
+    <!-- COMMON HEADER -->
+    <header>
+        
+        <nav>
+            <ul class="flex space-x-4 p-4 bg-gray-200">
+                <li><a href="/home" th:href="@{/home}">Home</a></li>
+                <li><a href="/about" th:href="@{/about}">About</a></li>
+                <li><a href="/services" th:href="@{/services}">Services</a></li>
+            </ul>
+        </nav>
+    </header>
+
     <!-- Main Content -->
-    <section>
+    <section class="p-4" id="main-content">
         <h1>Base Template</h1>
         <div th:replace="${content}"></div>
     </section>
-<script src="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.js">
+
+    <!-- COMMON FOOTER -->
+    <footer class="p-4 bg-gray-200 text-center">
+        <p>&copy; 2026 Smart Contacts. All rights reserved.</p>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.js">
   </script>
 </body>
 </html>
