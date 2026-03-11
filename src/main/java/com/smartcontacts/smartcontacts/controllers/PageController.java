@@ -1,7 +1,5 @@
 package com.smartcontacts.smartcontacts.controllers;
 
-
-
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -20,7 +18,7 @@ public class PageController {
         model.addAttribute("githubRepo", "https://github.com/ankitraj805173");
         model.addAttribute("work", "Software Engineer");
 
-        return "home";    
+        return "home";
     }
 
     // about route
@@ -33,7 +31,7 @@ public class PageController {
 
     // services route
     @RequestMapping("/services")
-    public String servicesPage(Model model) {   
+    public String servicesPage(Model model) {
         System.out.println("Services page handler");
         model.addAttribute("title", "Services Page");
         return "services";
