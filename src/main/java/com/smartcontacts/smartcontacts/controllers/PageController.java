@@ -2,7 +2,10 @@ package com.smartcontacts.smartcontacts.controllers;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+
 
 @Controller
 public class PageController {
@@ -36,4 +39,23 @@ public class PageController {
         model.addAttribute("title", "Services Page");
         return "services";
     }
+
+    // contact route
+
+    @GetMapping("/contact")
+    public String Contact(@RequestParam String param) {
+        return new String("contact");
+    }
+
+    @GetMapping("/login")
+    public String login(@RequestParam String param) {
+        return new String("login");
+    }
+
+    @GetMapping("/register")
+    public String register(@RequestParam String param) {
+        return new String("register");
+    }
+
+    
 }
