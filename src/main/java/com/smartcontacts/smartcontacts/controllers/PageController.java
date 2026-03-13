@@ -4,8 +4,6 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-
 
 @Controller
 public class PageController {
@@ -24,38 +22,30 @@ public class PageController {
         return "home";
     }
 
-    // about route
-    @RequestMapping("/about")
+    @GetMapping("/about")
     public String aboutPage(Model model) {
-        System.out.println("About page handler");
         model.addAttribute("title", "About Page");
         return "about";
     }
 
-    // services route
-    @RequestMapping("/services")
+    @GetMapping("/services")
     public String servicesPage(Model model) {
-        System.out.println("Services page handler");
         model.addAttribute("title", "Services Page");
         return "services";
     }
 
-    // contact route
-
     @GetMapping("/contact")
-    public String Contact(@RequestParam String param) {
-        return new String("contact");
+    public String contact() {
+        return "contact";
     }
 
     @GetMapping("/login")
-    public String login(@RequestParam String param) {
-        return new String("login");
+    public String login() {
+        return "login";
     }
 
     @GetMapping("/register")
-    public String register(@RequestParam String param) {
-        return new String("register");
+    public String register() {
+        return "register";
     }
-
-    
 }
