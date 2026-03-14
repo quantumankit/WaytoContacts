@@ -27,9 +27,11 @@
       class="inline-flex md:order-2 gap-2 space-x-3 md:space-x-0 rtl:space-x-reverse"
     >
     <!-- Theme toggle button -->
-    <button class="bg-gray-200 px-3 py-2 rounded">
+    <button 
+    id="theme-toggle"
+    class="bg-gray-200 px-3 py-2 rounded dark:text-black dark:bg-gray-600">
       <i class="fa-solid fa-circle-half-stroke"></i>
-      Light
+      <span> Light </span>
     </button>
       <button
       data-th-href="@{'/login'}"
