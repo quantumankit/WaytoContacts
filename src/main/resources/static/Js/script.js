@@ -1,14 +1,19 @@
 console.log("Script loaded successfully!");
 
-// Theme toggle functionality
-const themeToggleBtn = document.getElementById('theme-toggle');
-const htmlElement = document.documentElement;
 
-let currrentTheme = "light";
+let currrentTheme = getTheme();
+// intially set theme on page load
+changeTheme();
 
 
 // TODO:
-function changeTheme() { }
+function changeTheme() {
+    // set to web page
+    document.querySelector('html').classList.add(currrentTheme);
+
+    // set the listener to toggle button
+    const document.querySelector('#theme-toggle')
+}
 
 
 //SEt theme to local storage
