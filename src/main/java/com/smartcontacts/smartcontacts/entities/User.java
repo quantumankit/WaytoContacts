@@ -10,14 +10,22 @@ import jakarta.persistence.GenerationType;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import lombok.Builder;
+
+import lombok.Getter;
+import lombok.Setter;
+import java.util.*;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.FetchType;
 
 @Entity(name = "User")
 @Table(name = "users")
+@Getter
+@Setter
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-@Builder
+
 public class User {
 
     @Id
@@ -48,4 +56,10 @@ public class User {
     private Providers provider = Providers.SELF;
 
     private String providerId;
+
+    // add more fields if needed
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY, orphanRemoval = true)
+    private List<Contact> contacts = new ArrayList<>();
+
+
 }
