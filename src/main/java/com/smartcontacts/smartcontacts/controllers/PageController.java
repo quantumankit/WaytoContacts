@@ -47,26 +47,30 @@ public class PageController {
         return "login";
     }
 
-    @GetMapping("/signup")
-    public String signup(Model model) {
+    @GetMapping("/register")
+    public String register(Model model) {
 
         UserForm userForm = new UserForm();
         // Default values can be set here if needed
-        userForm.setName("John Doe");
-        userForm.setEmail("john.doe@example.com");
-        userForm.setPassword("password123");
-        userForm.setPhoneNumber("123-456-7890");
-        userForm.setAbout("I am a software engineer.");
+
+        // userForm.setName("John Doe");
+        // userForm.setEmail("john.doe@example.com");
+        // userForm.setPassword("password123");
+        // userForm.setPhoneNumber("123-456-7890");
+        // userForm.setAbout("I am a software engineer.");
 
         model.addAttribute("userForm", userForm);
-        return "signup";
+        return "register";
     }
 
     // Processing the registration form submission
     
-    @RequestMapping(value = "/do_register", method = RequestMethod.POST)
+    @RequestMapping(value = "/do-register", method = RequestMethod.POST)
     public String registerUser() {
+
+
+        System.out.println("Registration handler called");
         // Registration logic will go here
-        return "redirect:/signup?success";
+        return "redirect:/register";
     }
 }
