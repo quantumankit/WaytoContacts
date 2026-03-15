@@ -11,10 +11,9 @@
   <body>
     <section class="p-4" id="content">
       <div class="grid grid-cols-12">
-
         <div class="col-span-12 md:col-span-8 lg:col-span-6 xl:col-span-4">
           <div
-            class=" border-t-8 border-blue-700 bg-white rounded-xl dark:border-blue-700 block max-w-sm p-6 border border-default rounded-base shadow-xs hover:bg-gray-100"
+            class="border-t-8 border-blue-700 bg-white rounded-xl dark:border-blue-700 block max-w-sm p-6 border border-default rounded-base shadow-xs hover:bg-gray-100"
           >
             <h5
               class="mb-3 text-2xl font-bold tracking-tight text-gray-900 leading-8"
@@ -25,8 +24,11 @@
               Here are the biggest technology acquisitions of 2026 so far, in
               reverse chronological order.
             </p>
+            
 
-            <form action="" class="mt-5">
+            <!-- THIS IS Form -->
+
+            <form data-th-action="@{/doSignup }" method="post" th:object="${userForm}" class="mt-5">
               <!-- Name -->
               <div class="mb-3">
                 <label
@@ -37,6 +39,7 @@
                 <input
                   type="text"
                   id="name"
+                  th:field="*{name}"
                   class="bg-neutral-secondary-medium border-gray-300 text-gray-900 rounded-lg border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body"
                   placeholder="Enter Here"
                   required
@@ -53,6 +56,7 @@
                 <input
                   type="email"
                   id="email"
+                  th:field="*{email}"
                   class="bg-neutral-secondary-medium border-gray-300 text-gray-900 rounded-lg border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body"
                   placeholder="abcd@domain.com"
                   required
@@ -69,6 +73,7 @@
                 <input
                   type="password"
                   id="password"
+                  th:field="*{password}"
                   class="bg-neutral-secondary-medium border-gray-300 text-gray-900 rounded-lg border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body"
                   placeholder="••••••••"
                   required
@@ -85,6 +90,7 @@
                 <input
                   type="tel"
                   id="contact"
+                  th:field="*{phoneNumber}"
                   class="bg-neutral-secondary-medium border-gray-300 text-gray-900 rounded-lg border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body"
                   placeholder="123-456-7890"
                   required
@@ -100,6 +106,7 @@
                 >
                 <textarea
                   id="about"
+                  th:field="*{about}"
                   rows="6"
                   class="block w-full px-0 text-sm text-heading bg-neutral-secondary-medium border-0 focus:ring-0 placeholder:text-body"
                   placeholder="Write about yourself..."
@@ -109,8 +116,7 @@
 
               <div
                 class="flex items-center px-3 py-2 border-t border-default-medium"
-              >
-              </div>
+              ></div>
 
               <!-- Submit Button -->
               <div class="mb-3 text-2xl flex justify-center">
@@ -124,7 +130,6 @@
             </form>
           </div>
         </div>
-
       </div>
     </section>
   </body>

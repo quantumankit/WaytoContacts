@@ -4,6 +4,9 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
+
+import com.smartcontacts.smartcontacts.controllers.forms.UserForm;
 
 @Controller
 public class PageController {
@@ -45,7 +48,25 @@ public class PageController {
     }
 
     @GetMapping("/signup")
-    public String signup() {
+    public String signup(Model model) {
+
+        UserForm userForm = new UserForm();
+        // Default values can be set here if needed
+        userForm.setName("John Doe");
+        userForm.setEmail("john.doe@example.com");
+        userForm.setPassword("password123");
+        userForm.setPhoneNumber("123-456-7890");
+        userForm.setAbout("I am a software engineer.");
+
+        model.addAttribute("userForm", userForm);
         return "signup";
+    }
+
+    // Processing the registration form submission
+    
+    @RequestMapping(value = "/do_register", method = RequestMethod.POST)
+    public String registerUser() {
+        // Registration logic will go here
+        return "redirect:/signup?success";
     }
 }
