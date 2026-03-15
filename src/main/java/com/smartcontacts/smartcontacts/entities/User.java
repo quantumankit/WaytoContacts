@@ -39,9 +39,10 @@ public class User {
     private String email;
 
     private String password;
+    @Column(length = 1000)
 
-    @Column(length = 10000)
     private String about;
+    @Column(length = 1000)
 
     private String profilePic;
 
