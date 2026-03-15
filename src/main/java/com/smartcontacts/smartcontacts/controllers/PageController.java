@@ -44,8 +44,8 @@ public class PageController {
         return "login";
     }
 
-    @GetMapping("/register")
-    public String register() {
-        return "register";
+    @GetMapping("/signup")
+    public String signup() {
+        return "signup";
     }
 }

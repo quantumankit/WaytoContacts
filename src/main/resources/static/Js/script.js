@@ -1,31 +1,46 @@
 console.log("Script loaded successfully!");
 
+let currentTheme = getTheme();
 
-let currrentTheme = getTheme();
-// intially set theme on page load
-changeTheme();
+const html = document.querySelector("html");
+const changeThemeButton = document.querySelector("#theme-toggle");
+
+// Apply theme on page load
+applyTheme(currentTheme);
+
+// Button click event
+changeThemeButton.addEventListener("click", () => {
+
+    console.log("Theme toggle changed");
+
+    currentTheme = currentTheme === "light" ? "dark" : "light";
+
+    applyTheme(currentTheme);
+});
 
 
-// TODO:
-function changeTheme() {
-    // set to web page
-    document.querySelector('html').classList.add(currrentTheme);
+// Apply theme to page
+function applyTheme(theme) {
 
-    // set the listener to toggle button
-    const document.querySelector('#theme-toggle')
+    html.classList.remove("light", "dark");
+    html.classList.add(theme);
+
+    // save theme
+    setTheme(theme);
+
+    // update button text
+    changeThemeButton.querySelector("span").textContent =
+        theme === "dark" ? "Light" : "Dark";
 }
 
 
-//SEt theme to local storage
+// Save theme in localStorage
 function setTheme(theme) {
-    localStorage.setItem('theme', theme);
+    localStorage.setItem("theme", theme);
 }
 
-// Get theme from local storage
+
+// Get theme from localStorage
 function getTheme() {
-    let theme = localStorage.getItem("theme");
-    if (theme)
-        return theme;
-    else
-        return "light";
+    return localStorage.getItem("theme") || "light";
 }
