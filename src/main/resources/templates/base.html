@@ -1,6 +1,5 @@
 <!doctype html>
 <html
-class=""
   lang="en"
   xmlns:th="http://www.thymeleaf.org"
   th:fragment="parent(content)"
@@ -8,24 +7,25 @@ class=""
   <head>
     <meta charset="UTF-8" />
     <title>Base Page</title>
-    <link rel="stylesheet" data-th-href="@{'css/output.css'}" />
+
+    <link rel="stylesheet" th:href="@{/css/output.css}" />
+
     <link
       href="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.css"
       rel="stylesheet"
     />
+
     <!-- Font Awesome CDN -->
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
-      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
       crossorigin="anonymous"
       referrerpolicy="no-referrer"
     />
   </head>
 
-  <body>
+  <body class=" bg-gray-100 ">
     <!-- COMMON HEADER -->
-
     <div th:replace="navbar :: navbar"></div>
 
     <!-- Main Content -->
@@ -37,9 +37,8 @@ class=""
     <footer class="p-4 bg-gray-200 text-center">
       <p>&copy; 2026 Smart Contacts. All rights reserved.</p>
     </footer>
-    <script src="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.js"></script>
-    <script data-th-src="@{'js/script.js'}"></script>
 
-      </script>
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.js"></script>
+    <script th:src="@{/js/script.js}"></script>
   </body>
 </html>
