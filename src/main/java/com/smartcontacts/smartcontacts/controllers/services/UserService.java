@@ -11,7 +11,7 @@ public interface UserService {
 
     Optional<User> getUserById(String id);
 
-    User updatUser(User user);
+    Optional<User> updatUser(User user);
 
     void deleteUser(String id);
 
@@ -20,4 +20,6 @@ public interface UserService {
     boolean isUserExistingByEmail(String email);
 
     List<User> getAllUsers();
+
+    // Add more user-related methods as needed
 }

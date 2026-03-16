@@ -8,6 +8,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 
 import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
@@ -25,12 +26,14 @@ import jakarta.persistence.FetchType;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
+@Builder
 
 public class User {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.UUID)
-    private String userId;
+@Id
+@GeneratedValue(strategy = GenerationType.UUID)
+@Column(name = "user_id")
+private String userId;
 
     @Column(nullable = false)
     private String name;

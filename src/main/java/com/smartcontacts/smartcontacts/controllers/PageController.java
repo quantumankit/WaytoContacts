@@ -1,15 +1,23 @@
 package com.smartcontacts.smartcontacts.controllers;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 
 import com.smartcontacts.smartcontacts.controllers.forms.UserForm;
+import com.smartcontacts.smartcontacts.controllers.services.UserService;
+import com.smartcontacts.smartcontacts.entities.User;
 
-@Controller
+
+@Controller_
 public class PageController {
+
+    @Autowired
+    private UserService userService;
 
     @RequestMapping("/home")
     public String home(Model model) {
@@ -66,7 +74,24 @@ public class PageController {
     // Processing the registration form submission
     
     @RequestMapping(value = "/do-register", method = RequestMethod.POST)
-    public String registerUser() {
+    public String registerUser(@ModelAttribute UserForm userForm ) {
+
+
+        // UserService
+
+        // UserForm --> User
+        User user = User.builder()
+        .name(userForm.getName())
+        .email(userForm.getEmail())
+        .password(userForm.getPassword())
+        .phoneNumber(userForm.getPhoneNumber())
+        .about(userForm.getAbout())
+        .profilePic("https://static.vecteezy.com/system/resources/thumbnails/009/734/564/small/default-avatar-profile-icon-of-social-media-user-vector.jpg") // Set a default profile picture
+        .build();
+
+        User savedUser = userService.saveUser(user);
+
+        System.out.println("User registered successfully: ");
 
 
         System.out.println("Registration handler called");
