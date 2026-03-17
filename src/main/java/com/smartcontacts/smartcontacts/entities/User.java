@@ -1,40 +1,22 @@
 package com.smartcontacts.smartcontacts.entities;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.Enumerated;
-import jakarta.persistence.Table;
-import jakarta.persistence.Column;
-import jakarta.persistence.Id;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
+import jakarta.persistence.*;
+import lombok.*;
 
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
-
-import lombok.Getter;
-import lombok.Setter;
 import java.util.*;
-import jakarta.persistence.OneToMany;
-import jakarta.persistence.CascadeType;
-import jakarta.persistence.FetchType;
 
 @Entity(name = "User")
 @Table(name = "users")
-@Getter
-@Setter
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-
 public class User {
 
-@Id
-@GeneratedValue(strategy = GenerationType.UUID)
-@Column(name = "user_id")
-private String userId;
+    @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
+    @Column(name = "user_id")
+    private String userId;
 
     @Column(nullable = false)
     private String name;
@@ -43,11 +25,11 @@ private String userId;
     private String email;
 
     private String password;
-    @Column(length = 1000)
 
+    @Column(length = 1000)
     private String about;
-    @Column(length = 1000)
 
+    @Column(length = 1000)
     private String profilePic;
 
     private String phoneNumber;
@@ -57,15 +39,19 @@ private String userId;
     private boolean emailVerified = false;
     private boolean phoneVerified = false;
 
-    @Enumerated
-    // SELF, GOOGLE, GITHUB
+    // FIXED ENUM
+    @Enumerated(EnumType.STRING)
     private Providers provider = Providers.SELF;
 
     private String providerId;
 
-    // add more fields if needed
-    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY, orphanRemoval = true)
+    // FIXED Builder issue
+    @OneToMany(
+            mappedBy = "user",
+            cascade = CascadeType.ALL,
+            fetch = FetchType.LAZY,
+            orphanRemoval = true
+    )
+    @Builder.Default
     private List<Contact> contacts = new ArrayList<>();
-
-
 }
