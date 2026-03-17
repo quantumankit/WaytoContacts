@@ -1,6 +1,7 @@
 package com.smartcontacts.smartcontacts.entities;
 
 import jakarta.persistence.Entity;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.Table;
 import jakarta.persistence.Column;
 import jakarta.persistence.Id;
@@ -56,6 +57,7 @@ private String userId;
     private boolean emailVerified = false;
     private boolean phoneVerified = false;
 
+    @Enumerated
     // SELF, GOOGLE, GITHUB
     private Providers provider = Providers.SELF;
 
