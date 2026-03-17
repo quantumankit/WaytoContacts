@@ -13,7 +13,7 @@ import com.smartcontacts.smartcontacts.controllers.services.UserService;
 import com.smartcontacts.smartcontacts.entities.User;
 
 
-@Controller_
+@Controller
 public class PageController {
 
     @Autowired
@@ -91,7 +91,7 @@ public class PageController {
 
         User savedUser = userService.saveUser(user);
 
-        System.out.println("User registered successfully: ");
+        System.out.println("User registered successfully: " );
 
 
         System.out.println("Registration handler called");
