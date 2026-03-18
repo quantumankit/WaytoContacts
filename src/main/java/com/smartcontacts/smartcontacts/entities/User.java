@@ -44,5 +44,14 @@ public class User {
     private Providers provider = Providers.SELF;
 
     private String providerId;
-xbf
+
+    // FIXED Builder issue
+    @OneToMany(
+            mappedBy = "user",
+            cascade = CascadeType.ALL,
+            fetch = FetchType.LAZY,
+            orphanRemoval = true
+    )
+    @Builder.Default
+    private List<Contact> contacts = new ArrayList<>();
 }
