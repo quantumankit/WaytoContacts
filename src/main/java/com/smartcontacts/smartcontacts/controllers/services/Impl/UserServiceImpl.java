@@ -2,7 +2,6 @@ package com.smartcontacts.smartcontacts.controllers.services.Impl;
 
 import java.util.List;
 import java.util.Optional;
-import java.util.UUID;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -24,10 +23,6 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public User saveUser(User user) {
-        // User id : have to generate
-        String userId = UUID.randomUUID().toString();
-        user.setUserId(userId);
-        // password : have to encrypt
         return userRepo.save(user);
     }
 
@@ -40,7 +35,7 @@ public class UserServiceImpl implements UserService {
     public Optional<User> updatUser(User user) {
 
         User user2 = userRepo.findById(user.getUserId()).
-        orElseThrow(() -> new ResourceNotFoundException("User not found with id "));
+                orElseThrow(() -> new ResourceNotFoundException("User not found with id "));
         // Update the fields of user2 with the values from user
         user2.setName(user.getName());
         user2.setEmail(user.getEmail());
@@ -62,7 +57,7 @@ public class UserServiceImpl implements UserService {
     @Override
     public void deleteUser(String id) {
         User user2 = userRepo.findById(id).
-        orElseThrow(() -> new ResourceNotFoundException("User not found with id "));
+                orElseThrow(() -> new ResourceNotFoundException("User not found with id "));
         userRepo.delete(user2);
     }
 

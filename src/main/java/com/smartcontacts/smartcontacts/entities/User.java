@@ -40,7 +40,7 @@ public class User {
     private boolean phoneVerified = false;
 
     // FIXED ENUM
-    @Enumerated(EnumType.STRING)
+    @Enumerated(value = EnumType.STRING)
     private Providers provider = Providers.SELF;
 
     private String providerId;
