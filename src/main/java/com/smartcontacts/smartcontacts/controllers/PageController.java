@@ -3,15 +3,11 @@ package com.smartcontacts.smartcontacts.controllers;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.*;
 
 import com.smartcontacts.smartcontacts.controllers.forms.UserForm;
 import com.smartcontacts.smartcontacts.controllers.services.UserService;
 import com.smartcontacts.smartcontacts.entities.User;
-
 
 @Controller
 public class PageController {
@@ -59,52 +55,42 @@ public class PageController {
     public String register(Model model) {
 
         UserForm userForm = new UserForm();
-        // Default values can be set here if needed
-
-        // userForm.setName("John Doe");
-        // userForm.setEmail("john.doe@example.com");
-        // userForm.setPassword("password123");
-        // userForm.setPhoneNumber("123-456-7890");
-        // userForm.setAbout("I am a software engineer.");
-
         model.addAttribute("userForm", userForm);
+
         return "register";
     }
 
-    // Processing the registration form submission
-    
-    @RequestMapping(value = "/do-register", method = RequestMethod.POST)
-    public String registerUser(@ModelAttribute UserForm userForm ) {
-
-
-        // UserService
-
-        // // UserForm --> User
-        // User user = User.builder()
-        // .name(userForm.getName())
-        // .email(userForm.getEmail())
-        // .password(userForm.getPassword())
-        // .phoneNumber(userForm.getPhoneNumber())
-        // .about(userForm.getAbout())
-        // .profilePic("https://static.vecteezy.com/system/resources/thumbnails/009/734/564/small/default-avatar-profile-icon-of-social-media-user-vector.jpg") // Set a default profile picture
-        // .build();
-
-        User user = new User();
-        user.setName(userForm.getName());
-        user.setEmail(userForm.getEmail());
-        user.setPassword(userForm.getPassword());
-        user.setAbout(userForm.getAbout());
-        user.setPhoneNumber(userForm.getPhoneNumber());
-        user.setProfilePic("https://static.vecteezy.com/system/resources/thumbnails/009/734/564/small/default-avatar-profile-icon-of-social-media-user-vector.jpg");
-        
-
-        User savedUser = userService.saveUser(user);
-
-        System.out.println("User registered successfully: " );
-
+    // ✅ Fixed Registration Handler
+    @PostMapping("/do-register")
+    public String registerUser(@ModelAttribute UserForm userForm) {
 
         System.out.println("Registration handler called");
-        // Registration logic will go here
+
+        try {
+            User user = new User();
+
+            user.setName(userForm.getName());
+            user.setEmail(userForm.getEmail());
+            user.setPassword(userForm.getPassword());
+            user.setAbout(userForm.getAbout());
+            user.setPhoneNumber(userForm.getPhoneNumber());
+
+            // Default values
+            user.setProfilePic("https://static.vecteezy.com/system/resources/thumbnails/009/734/564/small/default-avatar-profile-icon-of-social-media-user-vector.jpg");
+            user.setEnabled(true);
+            user.setEmailVerified(false);
+            user.setPhoneVerified(false);
+            user.setProvider("SELF");
+            user.setProviderId(null);
+
+            userService.saveUser(user);
+
+            System.out.println("User registered successfully: " + user.getEmail());
+
+        } catch (Exception e) {
+            e.printStackTrace(); // VERY IMPORTANT for debugging
+        }
+
         return "redirect:/register";
     }
 }
