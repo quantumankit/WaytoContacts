@@ -11,6 +11,8 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import com.smartcontacts.smartcontacts.controllers.forms.UserForm;
 import com.smartcontacts.smartcontacts.controllers.services.UserService;
 import com.smartcontacts.smartcontacts.entities.User;
+import com.smartcontacts.smartcontacts.helpers.Message;
+import com.smartcontacts.smartcontacts.helpers.MessageType;
 
 import jakarta.servlet.http.HttpSession;
 
@@ -112,7 +114,9 @@ public class PageController {
 
         //add the message:
 
-        session.setAttribute("message", "Registration Successful");
+        Message message = Message.builder().content("Registration Successful").type(MessageType.green).build();
+
+        session.setAttribute("message", message);
 
 
         // System.out.println("Registration handler called");
