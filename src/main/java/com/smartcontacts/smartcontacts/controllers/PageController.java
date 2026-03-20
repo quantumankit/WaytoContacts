@@ -12,6 +12,8 @@ import com.smartcontacts.smartcontacts.controllers.forms.UserForm;
 import com.smartcontacts.smartcontacts.controllers.services.UserService;
 import com.smartcontacts.smartcontacts.entities.User;
 
+import jakarta.servlet.http.HttpSession;
+
 
 @Controller
 public class PageController {
@@ -74,8 +76,12 @@ public class PageController {
     // Processing the registration form submission
     
     @RequestMapping(value = "/do-register", method = RequestMethod.POST)
-    public String registerUser(@ModelAttribute UserForm userForm ) {
+    public String processRegister(@ModelAttribute UserForm userForm, HttpSession session ) {
+        System.out.println("Processing registration");
 
+        // Fetch form data
+        // UserForm
+        System.out.println(userForm);
 
         // UserService
 
@@ -102,8 +108,14 @@ public class PageController {
 
         System.out.println("User registered successfully: " );
 
+        // message = "Registration Successful"
 
-        System.out.println("Registration handler called");
+        //add the message:
+
+        session.setAttribute("message", "Registration Successful");
+
+
+        // System.out.println("Registration handler called");
         // Registration logic will go here
         return "redirect:/register";
     }
