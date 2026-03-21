@@ -24,6 +24,7 @@ public class UserForm {
     private String name;
 
     @Email(message = "Invaild Email Address")
+    @NotBlank(message = "Email is required")
     private String email;
 
     @NotBlank(message = "Password is required")
