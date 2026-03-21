@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Advanced Dashboard</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="bg-gray-100 dark:bg-gray-900 font-sans">
+
+<!-- 🔷 Layout -->
+<div class="flex h-screen overflow-hidden">
+
+  <!-- 🔹 Sidebar -->
+  <aside class="w-64 bg-gray-900 text-white flex flex-col p-5 space-y-6">
+
+    <h1 class="text-2xl font-bold tracking-wide">⚡ SmartContacts</h1>
+
+    <nav class="flex flex-col space-y-3">
+      <a href="#" class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-700 transition">
+        🏠 Dashboard
+      </a>
+      <a href="#" class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-700 transition">
+        👤 Profile
+      </a>
+      <a href="#" class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-700 transition">
+        📇 Contacts
+      </a>
+      <a href="#" class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-700 transition">
+        ⚙️ Settings
+      </a>
+    </nav>
+
+    <div class="mt-auto">
+      <button class="w-full bg-red-600 py-2 rounded-lg hover:bg-red-700 transition">
+        Logout
+      </button>
+    </div>
+  </aside>
+
+  <!-- 🔹 Main Content -->
+  <div class="flex-1 flex flex-col">
+
+    <!-- 🔸 Topbar -->
+    <header class="bg-white dark:bg-gray-800 shadow-md p-4 flex justify-between items-center">
+
+      <h2 class="text-xl font-semibold text-gray-700 dark:text-white">
+        Welcome, <span class="text-blue-600">User</span>
+      </h2>
+
+      <div class="flex items-center gap-4">
+        <input 
+          type="text" 
+          placeholder="Search..." 
+          class="px-3 py-2 rounded-lg border focus:outline-none focus:ring-2 focus:ring-blue-500"
+        />
+
+        <img 
+          src="https://i.pravatar.cc/40" 
+          class="rounded-full border-2 border-blue-500 hover:scale-110 transition"
+        />
+      </div>
+    </header>
+
+    <!-- 🔸 Dashboard Content -->
+    <main class="p-6 overflow-y-auto">
+
+      <!-- 🔹 Stats Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+
+        <div class="bg-white dark:bg-gray-800 p-5 rounded-xl shadow-md 
+                    hover:shadow-xl transition transform hover:-translate-y-1">
+          <h3 class="text-gray-500">Total Contacts</h3>
+          <p class="text-2xl font-bold text-blue-600">120</p>
+        </div>
+
+        <div class="bg-white dark:bg-gray-800 p-5 rounded-xl shadow-md 
+                    hover:shadow-xl transition transform hover:-translate-y-1">
+          <h3 class="text-gray-500">Favorites</h3>
+          <p class="text-2xl font-bold text-green-600">35</p>
+        </div>
+
+        <div class="bg-white dark:bg-gray-800 p-5 rounded-xl shadow-md 
+                    hover:shadow-xl transition transform hover:-translate-y-1">
+          <h3 class="text-gray-500">Blocked</h3>
+          <p class="text-2xl font-bold text-red-600">5</p>
+        </div>
+
+      </div>
+
+      <!-- 🔹 Table -->
+      <div class="bg-white dark:bg-gray-800 rounded-xl shadow-md p-5">
+
+        <h3 class="text-lg font-semibold mb-4 text-gray-700 dark:text-white">
+          Recent Contacts
+        </h3>
+
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b text-gray-600 dark:text-gray-300">
+              <th class="p-2">Name</th>
+              <th class="p-2">Email</th>
+              <th class="p-2">Phone</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr class="border-b hover:bg-gray-100 dark:hover:bg-gray-700 transition">
+              <td class="p-2">John Doe</td>
+              <td class="p-2">john@example.com</td>
+              <td class="p-2">1234567890</td>
+            </tr>
+
+            <tr class="border-b hover:bg-gray-100 dark:hover:bg-gray-700 transition">
+              <td class="p-2">Jane Smith</td>
+              <td class="p-2">jane@example.com</td>
+              <td class="p-2">9876543210</td>
+            </tr>
+          </tbody>
+        </table>
+
+      </div>
+
+    </main>
+
+  </div>
+</div>
+
+</body>
+</html>
