@@ -1,8 +1,9 @@
 <div
   data-th-if="${session.message}"
   data-th-object="$(session.message)"
+  data-th-fragment="*{'text-'+type+'-brand-strong rounded-base bg-brand-softer border border-brand-subtl'}"
   th:fragment="messagebox"
-  class="flex p-4 mb-4 text-sm text-fg-brand-strong rounded-base bg-brand-softer border border-brand-subtle"
+  class="flex p-4 mb-4 text-sm e"
   role="alert"
 >
   <svg
@@ -22,8 +23,8 @@
 
   <div>
     <span data-th-text="*{content}"></span>
-
-
-    </ul>
+    
   </div>
+
+  <th:block th:text="${@SessionHelper.removeMessage()}"></th:block>
 </div>
