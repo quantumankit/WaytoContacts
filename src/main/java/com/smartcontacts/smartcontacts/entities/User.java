@@ -5,13 +5,14 @@ import lombok.*;
 
 import java.util.*;
 
+
 @Entity(name = "User")
 @Table(name = "users")
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-public class User {
+public class User implements UserDetails {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
