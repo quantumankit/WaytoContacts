@@ -13,10 +13,6 @@ import lombok.Setter;
 @AllArgsConstructor
 public class Message {
 
-    public static Object builder() {
-        throw new UnsupportedOperationException("Not supported yet.");
-    }
-
     private String content;
     @Builder.Default
     private MessageType type = MessageType.blue;

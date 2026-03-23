@@ -13,8 +13,11 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
 import org.springframework.security.web.SecurityFilterChain;
+// import org.springframework.security.web.authentication.AuthenticationFailureHandler;
+// import org.springframework.security.web.authentication.AuthenticationSuccessHandler;
 
 import com.smartcontacts.smartcontacts.controllers.services.Impl.SecurityCustomUserDetailService;
+
 
 @Configuration
 public class SecurityConfig {
@@ -40,7 +43,30 @@ public class SecurityConfig {
                         .requestMatchers("/user/**").authenticated()
                         .anyRequest().permitAll())
 
-                .formLogin(Customizer.withDefaults())
+                .formLogin(formLogin -> {
+
+                    formLogin.loginPage("/login");
+                    formLogin.loginProcessingUrl("/authenticate");
+                    formLogin.successForwardUrl("/user/dashboard");
+                    formLogin.failureForwardUrl("/login?error=true");
+
+                    formLogin.usernameParameter("email");
+                    formLogin.passwordParameter("password");
+                    // formLogin.failureHandler(new AuthenticationFailureHandler() {
+
+                    //     @Override
+                    //     public void onAuthenticationFailure(HttpServletRequest request, HttpServletResponse response,
+                    //             AuthenticationException exception) throws IOException, ServletException {
+                    //         // TODO Auto-generated method stub
+                    //         throw new UnsupportedOperationException("Unimplemented method 'onAuthenticationFailure'");
+                    //     }
+                        
+                    // });
+
+                    // formLogin.successHandler(new AuthenticationSuccessHandler() {
+                        
+                    // });
+                })
 
                 .logout(logout -> logout
                         .logoutUrl("/do-logout")
