@@ -7,6 +7,7 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
+import org.springframework.security.config.Customizer;
 
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -35,32 +36,17 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 
         http
-            // ✅ Authorize Requests
-            .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/", "/home", "/register", "/login", "/css/**", "/js/**").permitAll()
-                .requestMatchers("/user/**").authenticated()
-                .anyRequest().permitAll()
-            )
+                .authorizeHttpRequests(authorize -> authorize
+                        .requestMatchers("/user/**").authenticated()
+                        .anyRequest().permitAll())
 
-            // ✅ Form Login
-            .formLogin(form -> form
-                .loginPage("/login")
-                .loginProcessingUrl("/authenticate")
-                .defaultSuccessUrl("/user/profile", true)
-                .usernameParameter("email")
-                .passwordParameter("password")
-                .permitAll()
-            )
+                .formLogin(Customizer.withDefaults())
 
-            // ✅ Logout
-            .logout(logout -> logout
-                .logoutUrl("/do-logout")
-                .logoutSuccessUrl("/login?logout=true")
-                .permitAll()
-            )
+                .logout(logout -> logout
+                        .logoutUrl("/do-logout")
+                        .logoutSuccessUrl("/login?logout=true"))
 
-            // ✅ Disable CSRF (for now)
-            .csrf(AbstractHttpConfigurer::disable);
+                .csrf(AbstractHttpConfigurer::disable);
 
         return http.build();
     }
