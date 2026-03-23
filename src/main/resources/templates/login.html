@@ -10,19 +10,26 @@
   </head>
 
   <body>
-    <section class="p-4" id="content">
+    <section class="p-4 mb-3 mt-10" id="content">
       <div class="grid grid-cols-12">
         <div class="col-span-12 md:col-span-8 lg:col-span-6 xl:col-span-4">
           <div
-            class="border-t-8 border-blue-700 bg-white rounded-xl p-6 border shadow-xs"
+            class="border-t-8 border-green-700 bg-white rounded-xl p-6 border shadow-xs"
           >
 
             <!-- Message Box -->
             <div th:replace="message::messagebox"></div>
 
-            <h5 class="mb-3 mt-3 text-2xl font-bold">
+            <h5 class="mb-3 mt-3 text-2xl text-green-700 underline font-bold">
               Login Here
             </h5>
+            <p class="font-normal text-gray-400 dark:text-gray-400">
+              Here are the biggest technology 
+            </p>
+
+            <div class="text-red-600 text-center my-3" th:if="${param.error}">Invalid username and password. </div>
+            <div class="text-green-600 text-center my-3" th:if="${param.logout}">You have been logged out. </div>
+
 
             <!-- ✅ FIXED FORM -->
             <form

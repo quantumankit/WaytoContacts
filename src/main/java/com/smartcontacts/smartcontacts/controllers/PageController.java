@@ -9,11 +9,13 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 
+
 import com.smartcontacts.smartcontacts.controllers.forms.UserForm;
 import com.smartcontacts.smartcontacts.controllers.services.UserService;
 import com.smartcontacts.smartcontacts.entities.User;
 import com.smartcontacts.smartcontacts.helpers.Message;
 import com.smartcontacts.smartcontacts.helpers.MessageType;
+
 
 import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;

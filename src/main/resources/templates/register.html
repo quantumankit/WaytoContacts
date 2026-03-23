@@ -9,7 +9,7 @@
     <title>Register </title>
   </head>
   <body>
-    <section class="p-4" id="content">
+    <section class="p-4 mb-3 mt-10" id="content">
       <div class="grid grid-cols-12">
         <div class="col-span-12 md:col-span-8 lg:col-span-6 xl:col-span-4">
           <div
@@ -21,7 +21,7 @@
             <div th:replace="message::messagebox"></div>
 
             <h5
-              class="mb-3 text-2xl font-bold tracking-tight text-gray-900 leading-8"
+              class="mb-3 text-2xl underline font-bold tracking-tight text-gray-900 leading-8"
             >
               Signup 
             </h5>
@@ -37,7 +37,7 @@
               th:action="@{/do-register}"
               method="post"
               th:object="${userForm}"
-              class="mt-5"
+              class="mt-5 justify-cente"
               novalidate
             >
               <!-- Name -->
@@ -169,7 +169,7 @@
               <div class="mb-3 text-2xl flex justify-center">
                 <button
                   type="submit"
-                  class="px-6 py-3 rounded-xl text-white font-semibold bg-gradient-to-r from-gray-800 to-gray-900 dark:from-blue-600 dark:to-blue-800 transform transition-all duration-300 ease-in-out hover:scale-105 hover:shadow-lg hover:shadow-gray-500/40 dark:hover:shadow-blue-500/40 active:scale-95 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-700 dark:focus:ring-blue-500"
+                  class="px-6 py-2 text-white bg-blue-600 rounded"
                 >
                   Sign Up
                 </button>
