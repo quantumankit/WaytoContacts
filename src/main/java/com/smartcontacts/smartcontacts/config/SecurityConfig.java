@@ -81,7 +81,7 @@ public class SecurityConfig {
 
                 http.oauth2Login(oauth -> {
                     oauth.loginPage("/login");
-                    oauth.successHandler(null);
+                    oauth.successHandler(handler);
                 });
 
         return http.build();

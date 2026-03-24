@@ -5,11 +5,13 @@ import lombok.*;
 
 import java.util.*;
 import java.util.stream.Collectors;
+import jakarta.persistence.ElementCollection;
+import jakarta.persistence.FetchType;
+import java.util.List;
 
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
-
 
 @Entity(name = "User")
 @Table(name = "users")
@@ -53,6 +55,12 @@ public class User implements UserDetails {
 
     private String providerId;
 
+    @Column(name = "provider_user_id")
+    private String providerUserId;
+
+    @ElementCollection(fetch = FetchType.EAGER)
+    private List<String> roleList;
+
     // FIXED Builder issue
     @OneToMany(
             mappedBy = "user",
@@ -69,8 +77,8 @@ public class User implements UserDetails {
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
         // List of Roles (USER, ADMIN)
-        Collection<SimpleGrantedAuthority> roles = rolesList.stream().map(role-> new SimpleGrantedAuthority(role))
-            .collect(Collectors.toList());
+        Collection<SimpleGrantedAuthority> roles = rolesList.stream().map(role -> new SimpleGrantedAuthority(role))
+                .collect(Collectors.toList());
         return roles;
     }
 
@@ -102,5 +110,21 @@ public class User implements UserDetails {
     @Override
     public String getPassword() {
         return this.password;
+    }
+
+    public String getProviderUserId() {
+        return providerUserId;
+    }
+
+    public void setProviderUserId(String providerUserId) {
+        this.providerUserId = providerUserId;
+    }
+
+    public List<String> getRoleList() {
+        return roleList;
+    }
+
+    public void setRoleList(List<String> roleList) {
+        this.roleList = roleList;
     }
 }

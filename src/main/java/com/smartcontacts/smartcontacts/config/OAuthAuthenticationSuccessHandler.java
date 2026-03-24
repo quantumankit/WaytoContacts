@@ -1,24 +1,33 @@
 package com.smartcontacts.smartcontacts.config;
 
-import java.io.IOException;
-import java.util.Map;
-
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-
-import org.springframework.security.core.Authentication;
-import org.springframework.security.oauth2.client.authentication.OAuth2AuthenticationToken;
-import org.springframework.security.web.authentication.AuthenticationSuccessHandler;
-import org.springframework.stereotype.Component;
+import com.smartcontacts.smartcontacts.entities.Providers;
+import com.smartcontacts.smartcontacts.entities.User;
+import com.smartcontacts.smartcontacts.helpers.AppConstants;
+import com.smartcontacts.smartcontacts.controllers.repositories.UserRepo; // ✅ FIXED
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.web.authentication.AuthenticationSuccessHandler;
+import org.springframework.stereotype.Component;
+
+import java.io.IOException;
+import java.util.List;
+import java.util.UUID;
+
 @Component
 public class OAuthAuthenticationSuccessHandler implements AuthenticationSuccessHandler {
 
-    private static final Logger logger = LoggerFactory.getLogger(OAuthAuthenticationSuccessHandler.class);
+    private static final Logger logger =
+            LoggerFactory.getLogger(OAuthAuthenticationSuccessHandler.class);
+
+    @Autowired
+    private UserRepo userRepo;
 
     @Override
     public void onAuthenticationSuccess(HttpServletRequest request,
@@ -26,19 +35,50 @@ public class OAuthAuthenticationSuccessHandler implements AuthenticationSuccessH
                                         Authentication authentication)
             throws IOException, ServletException {
 
-        logger.info("OAuth Login Success");
+        var oauthUser =
+                (org.springframework.security.oauth2.core.user.OAuth2User) authentication.getPrincipal();
 
-        // ✅ Get OAuth User Data
-        OAuth2AuthenticationToken token = (OAuth2AuthenticationToken) authentication;
-        Map<String, Object> attributes = token.getPrincipal().getAttributes();
+        String email = oauthUser.getAttribute("email");
+        String name = oauthUser.getAttribute("name") != null
+                ? oauthUser.getAttribute("name") : "Unknown";
+        String picture = oauthUser.getAttribute("picture") != null
+                ? oauthUser.getAttribute("picture") : "";
 
-        String email = (String) attributes.get("email");
-        String name = (String) attributes.get("name");
+        logger.info("OAuth login success: {}", email);
 
-        logger.info("User Email: {}", email);
-        logger.info("User Name: {}", name);
+        User existingUser = userRepo.findByEmail(email).orElse(null);
 
-        // 👉 TODO: Save user in DB if not exists
+        if (existingUser == null) {
+
+            User newUser = new User();
+
+            newUser.setUserId(UUID.randomUUID().toString());
+            newUser.setEmail(email);
+            newUser.setName(name);
+            newUser.setProfilePic(picture);
+
+            // ✅ Better handling
+            newUser.setPassword(null);
+
+            newUser.setProvider(Providers.GOOGLE);
+
+            String providerId = oauthUser.getAttribute("sub") != null
+                    ? oauthUser.getAttribute("sub")
+                    : oauthUser.getName();
+
+            newUser.setProviderUserId(providerId);
+
+            newUser.setEnabled(true);
+            newUser.setEmailVerified(true);
+            newUser.setRoleList(List.of(AppConstants.ROLE_USER));
+            newUser.setAbout("Account created via Google OAuth");
+
+            userRepo.save(newUser);
+
+            logger.info("New user created: {}", email);
+        } else {
+            logger.info("Existing user logged in: {}", email);
+        }
 
         response.sendRedirect("/user/dashboard");
     }
