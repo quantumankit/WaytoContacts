@@ -38,9 +38,9 @@ public class OAuthAuthenticationSuccessHandler implements AuthenticationSuccessH
         var oauthUser =
                 (org.springframework.security.oauth2.core.user.OAuth2User) authentication.getPrincipal();
 
-        String email = oauthUser.getAttribute("email");
-        String name = oauthUser.getAttribute("name") != null
-                ? oauthUser.getAttribute("name") : "Unknown";
+        String name = oauthUser.getAttribute("name");
+        String email = oauthUser.getAttribute("email") != null
+                ? oauthUser.getAttribute("email") : "Unknown";
         String picture = oauthUser.getAttribute("picture") != null
                 ? oauthUser.getAttribute("picture") : "";
 

@@ -1,16 +1,12 @@
 package com.smartcontacts.smartcontacts.controllers;
 
-import java.security.Principal;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 import com.smartcontacts.smartcontacts.helpers.Helper;
-
-
-
 
 @Controller
 @RequestMapping("/user")
@@ -29,10 +25,10 @@ public class UserController {
     // User Profile 
 
     @RequestMapping(value = "/profile")
-    public String userProfile(Principal principal) {
+    public String userProfile(Authentication authentication) {
         // String name = principal.getName();
 
-        String username =  Helper.getEmailOfLoggedlnUser(principal);
+        String username =  Helper.getEmailOfLoggedlnUser(authentication);
 
         logger.info("User logged in: {}", username);
 
