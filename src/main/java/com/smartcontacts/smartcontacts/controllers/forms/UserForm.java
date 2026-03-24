@@ -3,6 +3,8 @@ package com.smartcontacts.smartcontacts.controllers.forms;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.Pattern;
+
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
@@ -16,24 +18,26 @@ import lombok.ToString;
 @AllArgsConstructor
 @Builder
 @ToString
-
 public class UserForm {
 
     @NotBlank(message = "Username is required")
-    @Size(min = 3, message = "Min 3 Characters is required")
+    @Size(min = 3, message = "Minimum 3 characters required")
     private String name;
 
-    @Email(message = "Invaild Email Address")
+    @Email(message = "Invalid Email Address")
     @NotBlank(message = "Email is required")
     private String email;
 
     @NotBlank(message = "Password is required")
-    @Size(min = 6, message = "Min 6 Characters is required")
+    @Size(min = 6, message = "Minimum 6 characters required")
     private String password;
 
     @NotBlank(message = "About is required")
     private String about;
 
-    @Size(min = 8, max = 12, message = "Invaild Phone Number")
+    @Pattern(
+        regexp = "^[0-9]{10}$",
+        message = "Phone number must be 10 digits"
+    )
     private String phoneNumber;
 }
