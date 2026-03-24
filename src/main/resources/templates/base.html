@@ -15,7 +15,6 @@
 
     <link rel="stylesheet" th:href="@{/css/output.css}" />
 
-
     <!-- Font Awesome CDN -->
     <link
       rel="stylesheet"
@@ -25,8 +24,17 @@
     />
   </head>
 
-  <body class=" bg-gray-100 ">
+  <body class="bg-gray-100">
     <!-- COMMON HEADER -->
+
+    <div th:if="${loggedInUser}">
+      <div data-th-replace="~{user/user_navbar::user-navbar}"></div>
+    </div>
+
+    <div th:unless="${loggedInUser}">
+      <div data-th-replace="~{navbar :: navbar}"></div>
+    </div>
+
     <div th:replace="navbar :: navbar"></div>
 
     <!-- Main Content -->
