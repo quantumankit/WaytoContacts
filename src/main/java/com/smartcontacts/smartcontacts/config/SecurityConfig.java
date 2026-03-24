@@ -25,6 +25,9 @@ public class SecurityConfig {
     @Autowired
     private SecurityCustomUserDetailService userDetailService;
 
+    @Autowired
+    private OAuthAuthenticationSuccessHandler handler;
+
     // 🔐 Authentication Provider (DB login)
     @Bean
     public DaoAuthenticationProvider authenticationProvider() {
@@ -73,6 +76,13 @@ public class SecurityConfig {
                         .logoutSuccessUrl("/login?logout=true"))
 
                 .csrf(AbstractHttpConfigurer::disable);
+
+                // Oauth2 configure
+
+                http.oauth2Login(oauth -> {
+                    oauth.loginPage("/login");
+                    oauth.successHandler(null);
+                });
 
         return http.build();
     }
