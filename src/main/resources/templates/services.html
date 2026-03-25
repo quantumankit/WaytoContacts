@@ -4,14 +4,102 @@
   xmlns:th="http://www.thymeleaf.org"
   th:replace="~{base :: parent(~{::section})}"
 >
-  <heaad>
+  <head>
     <meta charset="UTF-8" />
-    <title class="text-2xl font-bold text-gray-800">Services Page</title>
-  </heaad>
+    <title>Services Page</title>
+  </head>
+
   <body>
-    <section class="p-4" id="content">
-      <h2>Services Page</h2>
-      <p>This is the services page</p>
+    <section class="pt-24 px-6" id="content">
+
+      <!-- HERO / TITLE -->
+      <div class="max-w-4xl mx-auto text-center">
+        <h1 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">
+          Our Services
+        </h1>
+
+        <p class="text-lg text-gray-600">
+          We provide powerful tools to help you manage and organize your contacts efficiently.
+        </p>
+      </div>
+
+      <!-- SERVICES CARDS -->
+      <div class="mt-16 max-w-6xl mx-auto">
+        <div class="grid md:grid-cols-3 gap-8">
+
+          <!-- Service 1 -->
+          <div class="bg-white p-6 rounded-xl shadow hover:shadow-lg transition text-center">
+            <i class="fa-solid fa-address-book text-3xl text-gray-700 mb-4"></i>
+            <h3 class="text-xl font-semibold mb-2">Contact Management</h3>
+            <p class="text-gray-600">
+              Easily add, update, delete, and organize all your contacts in one place.
+            </p>
+          </div>
+
+          <!-- Service 2 -->
+          <div class="bg-white p-6 rounded-xl shadow hover:shadow-lg transition text-center">
+            <i class="fa-solid fa-cloud-arrow-up text-3xl text-gray-700 mb-4"></i>
+            <h3 class="text-xl font-semibold mb-2">Cloud Backup</h3>
+            <p class="text-gray-600">
+              Securely store your contacts in the cloud and access them anytime.
+            </p>
+          </div>
+
+          <!-- Service 3 -->
+          <div class="bg-white p-6 rounded-xl shadow hover:shadow-lg transition text-center">
+            <i class="fa-solid fa-magnifying-glass text-3xl text-gray-700 mb-4"></i>
+            <h3 class="text-xl font-semibold mb-2">Smart Search</h3>
+            <p class="text-gray-600">
+              Quickly find contacts using powerful and fast search functionality.
+            </p>
+          </div>
+
+          <!-- Service 4 -->
+          <div class="bg-white p-6 rounded-xl shadow hover:shadow-lg transition text-center">
+            <i class="fa-solid fa-user-shield text-3xl text-gray-700 mb-4"></i>
+            <h3 class="text-xl font-semibold mb-2">Data Security</h3>
+            <p class="text-gray-600">
+              Advanced security ensures your personal data stays safe and protected.
+            </p>
+          </div>
+
+          <!-- Service 5 -->
+          <div class="bg-white p-6 rounded-xl shadow hover:shadow-lg transition text-center">
+            <i class="fa-solid fa-mobile-screen text-3xl text-gray-700 mb-4"></i>
+            <h3 class="text-xl font-semibold mb-2">Responsive Access</h3>
+            <p class="text-gray-600">
+              Use Smart Contacts seamlessly on mobile, tablet, or desktop.
+            </p>
+          </div>
+
+          <!-- Service 6 -->
+          <div class="bg-white p-6 rounded-xl shadow hover:shadow-lg transition text-center">
+            <i class="fa-solid fa-headset text-3xl text-gray-700 mb-4"></i>
+            <h3 class="text-xl font-semibold mb-2">Support</h3>
+            <p class="text-gray-600">
+              Get help whenever you need with our reliable support system.
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- CALL TO ACTION -->
+      <div class="mt-20 bg-gray-800 text-white py-12 rounded-xl text-center">
+        <h2 class="text-2xl md:text-3xl font-semibold mb-4">
+          Start Using Our Services Today
+        </h2>
+
+        <p class="mb-6 text-gray-300">
+          Join Smart Contacts and experience smarter contact management.
+        </p>
+
+        <a th:href="@{/register}"
+           class="bg-white text-gray-800 px-6 py-3 rounded-lg font-medium hover:bg-gray-200 transition">
+          Get Started
+        </a>
+      </div>
+
     </section>
   </body>
 </html>

@@ -37,16 +37,16 @@
 
       <!-- Login -->
       <a
-        th:href="@{/login}"
-        class="text-white bg-gray-700 hover:bg-gray-800 rounded text-sm px-3 py-2"
+        th:href="@{'/user/profile'}"
+        class="text-white bg-green-700 hover:bg-gray-800 rounded text-sm px-3 py-2"
       >
         <span data-th-text="${loggedInUser.name}"> </span>
       </a>
 
       <!-- Signup -->
       <a
-        th:href="@{/register}"
-        class="text-white bg-gray-700 hover:bg-gray-800 rounded text-sm px-3 py-2"
+        th:href="@{'/do-logout'}"
+        class="text-white bg-red-700 hover:bg-gray-800 rounded text-sm px-3 py-2"
       >
         Logout
       </a>

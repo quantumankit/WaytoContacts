@@ -6,12 +6,15 @@
 >
   <heaad>
     <meta charset="UTF-8" />
-    <title data-th-text="${loggedInUser.name}">Profile Page</title>
+    <title data-th-text="${loggedInUser.name}+' | SCM'">Profile Page</title>
   </heaad>
   <body>
     <section class="p-4" id="content">
       <h2>Profile Page</h2>
-      <p>This is Home page</p>
+      <p>This is Profile page</p>
     </section>
+    <script>
+      console.log("Profile Page");
+    </script>
   </body>
 </html>

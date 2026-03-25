@@ -4,14 +4,103 @@
   xmlns:th="http://www.thymeleaf.org"
   th:replace="~{base :: parent(~{::section})}"
 >
-  <heaad>
+  <head>
     <meta charset="UTF-8" />
     <title>Contact Page</title>
-  </heaad>
+  </head>
+
   <body>
-    <section class="p-4" id="content">
-      <h2>Contact Page</h2>
-      <p>This is the contact page</p>
+    <section class="pt-24 px-6" id="content">
+
+      <!-- HEADER -->
+      <div class="max-w-4xl mx-auto text-center">
+        <h1 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">
+          Contact Us
+        </h1>
+
+        <p class="text-lg text-gray-600">
+          Have questions or need help? We'd love to hear from you.
+        </p>
+      </div>
+
+      <!-- CONTACT FORM -->
+      <div class="mt-16 max-w-3xl mx-auto bg-white p-8 rounded-xl shadow">
+
+        <form th:action="@{/contact}" method="post" class="space-y-6">
+
+          <!-- NAME -->
+          <div>
+            <label class="block mb-2 text-sm font-medium text-gray-700">
+              Full Name
+            </label>
+            <input type="text" name="name" required
+              class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-gray-800 outline-none"
+              placeholder="Enter your name" />
+          </div>
+
+          <!-- EMAIL -->
+          <div>
+            <label class="block mb-2 text-sm font-medium text-gray-700">
+              Email Address
+            </label>
+            <input type="email" name="email" required
+              class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-gray-800 outline-none"
+              placeholder="Enter your email" />
+          </div>
+
+          <!-- SUBJECT -->
+          <div>
+            <label class="block mb-2 text-sm font-medium text-gray-700">
+              Subject
+            </label>
+            <input type="text" name="subject"
+              class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-gray-800 outline-none"
+              placeholder="Enter subject" />
+          </div>
+
+          <!-- MESSAGE -->
+          <div>
+            <label class="block mb-2 text-sm font-medium text-gray-700">
+              Message
+            </label>
+            <textarea name="message" rows="5" required
+              class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-gray-800 outline-none"
+              placeholder="Write your message..."></textarea>
+          </div>
+
+          <!-- BUTTON -->
+            <div class="pt-2">
+              <button
+                type="submit"
+                class="w-full py-3 text-white bg-blue-600 rounded-lg font-bold hover:bg-blue-700 shadow-md hover:shadow-lg transform transition-all active:scale-95"
+              >
+                SingUp
+              </button>
+            </div>
+
+        </form>
+      </div>
+
+      <!-- CONTACT INFO -->
+      <div class="mt-16 max-w-4xl mx-auto grid md:grid-cols-3 gap-8 text-center">
+
+        <div>
+          <i class="fa-solid fa-envelope text-2xl text-gray-700 mb-2"></i>
+          <p class="text-gray-600">support@smartcontacts.com</p>
+        </div>
+
+        <div>
+          <i class="fa-solid fa-phone text-2xl text-gray-700 mb-2"></i>
+          <p class="text-gray-600">+91 98765 43210</p>
+        </div>
+
+        <div>
+          <i class="fa-solid fa-location-dot text-2xl text-gray-700 mb-2"></i>
+          <p class="text-gray-600">India</p>
+        </div>
+
+      </div>
+
     </section>
   </body>
 </html>

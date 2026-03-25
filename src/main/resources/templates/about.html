@@ -4,14 +4,92 @@
   xmlns:th="http://www.thymeleaf.org"
   th:replace="~{base :: parent(~{::section})}"
 >
-  <heaad>
+  <head>
     <meta charset="UTF-8" />
     <title>About Page</title>
-  </heaad>
+  </head>
+
   <body>
-    <section class="p-4" id="content">
-      <h2>About Page</h2>
-      <p>This is about page</p>
+    <section class="pt-24 px-6" id="content">
+
+      <!-- HERO / INTRO -->
+      <div class="max-w-4xl mx-auto text-center">
+        <h1 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">
+          About Smart Contacts
+        </h1>
+
+        <p class="text-lg text-gray-600">
+          Smart Contacts is designed to simplify how you manage your personal and professional connections.
+        </p>
+      </div>
+
+      <!-- OUR MISSION -->
+      <div class="mt-16 max-w-3xl mx-auto text-center">
+        <h2 class="text-3xl font-semibold text-gray-800 mb-4">
+          Our Mission
+        </h2>
+
+        <p class="text-gray-600 leading-relaxed">
+          Our mission is to provide a secure, fast, and user-friendly platform where users can
+          manage contacts effortlessly. We aim to replace traditional contact storage methods
+          with a smarter, cloud-based solution.
+        </p>
+      </div>
+
+      <!-- WHY CHOOSE US -->
+      <div class="mt-20 max-w-6xl mx-auto">
+        <h2 class="text-3xl font-semibold text-center text-gray-800 mb-10">
+          Why Choose Us?
+        </h2>
+
+        <div class="grid md:grid-cols-3 gap-8">
+
+          <!-- Card 1 -->
+          <div class="bg-white p-6 rounded-xl shadow hover:shadow-lg transition text-center">
+            <i class="fa-solid fa-bolt text-3xl text-gray-700 mb-4"></i>
+            <h3 class="text-xl font-semibold mb-2">Fast & Efficient</h3>
+            <p class="text-gray-600">
+              Quickly access and manage your contacts without delays.
+            </p>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="bg-white p-6 rounded-xl shadow hover:shadow-lg transition text-center">
+            <i class="fa-solid fa-lock text-3xl text-gray-700 mb-4"></i>
+            <h3 class="text-xl font-semibold mb-2">Secure</h3>
+            <p class="text-gray-600">
+              Your data is protected with modern security practices.
+            </p>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="bg-white p-6 rounded-xl shadow hover:shadow-lg transition text-center">
+            <i class="fa-solid fa-face-smile text-3xl text-gray-700 mb-4"></i>
+            <h3 class="text-xl font-semibold mb-2">User Friendly</h3>
+            <p class="text-gray-600">
+              Clean and simple interface for the best user experience.
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- CALL TO ACTION -->
+      <div class="mt-20 bg-gray-800 text-white py-12 rounded-xl text-center">
+        <h2 class="text-2xl md:text-3xl font-semibold mb-4">
+          Join Smart Contacts Today
+        </h2>
+
+        <p class="mb-6 text-gray-300">
+          Start managing your contacts smarter and faster.
+        </p>
+
+        <a th:href="@{/register}"
+           class="bg-white text-gray-800 px-6 py-3 rounded-lg font-medium hover:bg-gray-200 transition">
+          Get Started
+        </a>
+      </div>
+
     </section>
   </body>
 </html>
