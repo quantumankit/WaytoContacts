@@ -27,9 +27,19 @@
   <body class="bg-gray-100">
     <!-- COMMON HEADER -->
 
+    <!-- user logged in-->
+
     <div th:if="${loggedInUser}">
       <div data-th-replace="~{user/user_navbar::user-navbar}"></div>
     </div>
+
+    <!-- user sidebar-->
+
+    <div th:if="${loggedInUser}"> 
+      <div data-th-replace="~{user/sidebar :: sidebar}"> </div>
+    </div>
+
+    <!-- user logged out-->
 
     <div th:unless="${loggedInUser}">
       <div data-th-replace="~{navbar :: navbar}"></div>
