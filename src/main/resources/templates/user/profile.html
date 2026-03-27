@@ -4,17 +4,27 @@
   xmlns:th="http://www.thymeleaf.org"
   th:replace="~{base :: parent(~{::section})}"
 >
-  <heaad>
-    <meta charset="UTF-8" />
-    <title data-th-text="${loggedInUser.name}+' | SCM'">Profile Page</title>
-  </heaad>
-  <body class="h-[1000px]">
-    <section class="p-4" id="content " >
-      <h2>Profile Page</h2>
-      <p>This is Profile page</p>
-    </section>
-    <script>
-      console.log("Profile Page");
-    </script>
-  </body>
+<head>
+  <meta charset="UTF-8" />
+  <title th:text="${loggedInUser.name} + ' | SCM'">Profile</title>
+</head>
+
+<section class="pl-64 pt-20 min-h-screen">
+
+  <!-- SIDEBAR -->
+  <div th:if="${loggedInUser}">
+    <div th:replace="~{user/sidebar :: sidebar}"></div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="flex justify-center items-center flex-col">
+    <h2 class="text-5xl font-bold">Profile Page</h2>
+    <p class="text-gray-600 mt-2">This is Profile page</p>
+  </div>
+
+  <script>
+    console.log("Profile Page");
+  </script>
+
+</section>
 </html>

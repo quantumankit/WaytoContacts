@@ -8,56 +8,39 @@
     <meta charset="UTF-8" />
     <title>Base Page</title>
 
-    <link
-      href="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.css"
-      rel="stylesheet"
-    />
-
+    <link href="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.css" rel="stylesheet"/>
     <link rel="stylesheet" th:href="@{/css/output.css}" />
 
-    <!-- Font Awesome CDN -->
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
     />
   </head>
 
   <body class="bg-gray-100">
-    <!-- COMMON HEADER -->
 
-    <!-- user logged in-->
-
+    <!-- USER LOGGED IN -->
     <div th:if="${loggedInUser}">
-      <div data-th-replace="~{user/user_navbar::user-navbar}"></div>
+      <div th:replace="~{user/user_navbar :: user-navbar}"></div>
     </div>
 
-    <!-- user sidebar-->
-
-    <div th:if="${loggedInUser}"> 
-      <div data-th-replace="~{user/sidebar :: sidebar}"> </div>
-    </div>
-
-    <!-- user logged out-->
-
+    <!-- USER LOGGED OUT -->
     <div th:unless="${loggedInUser}">
-      <div data-th-replace="~{navbar :: navbar}"></div>
+      <div th:replace="~{navbar :: navbar}"></div>
     </div>
 
-    <div th:replace="navbar :: navbar"></div>
-
-    <!-- Main Content -->
-    <section class="p-4" id="main-content">
+    <!-- MAIN CONTENT -->
+    <section id="main-content">
       <div th:replace="${content}"></div>
     </section>
 
-    <!-- COMMON FOOTER -->
+    <!-- FOOTER -->
     <footer class="p-4 bg-gray-200 text-center">
-      <p>&copy; 2026 Smart Contacts. All rights reserved.</p>
+      <p>&copy; 2026 Smart Contacts</p>
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.js"></script>
     <script th:src="@{/js/script.js}"></script>
+
   </body>
 </html>
