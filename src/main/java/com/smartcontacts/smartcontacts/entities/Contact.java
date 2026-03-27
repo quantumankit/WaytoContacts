@@ -47,6 +47,6 @@ public class Contact {
             fetch = FetchType.EAGER,
             orphanRemoval = true
     )
-    private List<SocialLink> socialLinks = new ArrayList<>();
+    private List<SocialLink> links = new ArrayList<>();
 
 }
