@@ -1,4 +1,3 @@
-
 package com.smartcontacts.smartcontacts.entities;
 
 import jakarta.persistence.*;
