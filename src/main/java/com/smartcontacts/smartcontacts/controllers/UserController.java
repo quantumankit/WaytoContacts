@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import com.smartcontacts.smartcontacts.controllers.services.UserService;
 
 import lombok.experimental.Helper;
-
+ 
 @Controller
 @RequestMapping("/user")
 public class UserController {
