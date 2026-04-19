@@ -6,12 +6,14 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.ModelAttribute;
 // import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 import com.smartcontacts.smartcontacts.controllers.services.UserService;
+import com.smartcontacts.smartcontacts.entities.User;
 
-import lombok.experimental.Helper;
+import com.smartcontacts.smartcontacts.helpers.Helper; 
  
 @Controller
 @RequestMapping("/user")
@@ -24,6 +26,20 @@ public class UserController {
 
     // public void addLoggedInUserInformation(Model model, Authentication authentication)
 
+    @ModelAttribute
+    public void addLoggedInUserInformation(Model model, Authentication authentication) {
+
+        String username = Helper.getEmailOfLoggedInUser(authentication);
+
+        logger.info("Logged in user email:{} " + username);
+
+        User user = userService.getUserByEmail(username);
+
+        System.out.println(user.getName());
+        System.out.println(user.getEmail());
+
+        model.addAttribute("loggedInUser", user);
+    }
 
     // User Dashbord page
 
@@ -39,6 +55,8 @@ public class UserController {
     @RequestMapping(value = "/profile")
     public String userProfile(Model model, Authentication authentication) {
         // String name = principal.getName();
+        System.out.println("User profile");
+
 
         String username = Helper.getEmailOfLoggedInUser(authentication);
 
