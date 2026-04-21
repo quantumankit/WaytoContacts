@@ -5,15 +5,12 @@ import lombok.*;
 
 import java.util.*;
 import java.util.stream.Collectors;
-import jakarta.persistence.ElementCollection;
-import jakarta.persistence.FetchType;
-import java.util.List;
 
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
-@Entity(name = "User")
+@Entity
 @Table(name = "users")
 @Data
 @AllArgsConstructor
@@ -58,10 +55,6 @@ public class User implements UserDetails {
     @Column(name = "provider_user_id")
     private String providerUserId;
 
-    @ElementCollection(fetch = FetchType.EAGER)
-    private List<String> roleList;
-
-    // FIXED Builder issue
     @OneToMany(
             mappedBy = "user",
             cascade = CascadeType.ALL,
@@ -71,6 +64,7 @@ public class User implements UserDetails {
     @Builder.Default
     private List<Contact> contacts = new ArrayList<>();
 
+    @Builder.Default
     @ElementCollection(fetch = FetchType.EAGER)
     private List<String> rolesList = new ArrayList<>();
 
@@ -118,13 +112,5 @@ public class User implements UserDetails {
 
     public void setProviderUserId(String providerUserId) {
         this.providerUserId = providerUserId;
-    }
-
-    public List<String> getRoleList() {
-        return roleList;
-    }
-
-    public void setRoleList(List<String> roleList) {
-        this.roleList = roleList;
     }
 }

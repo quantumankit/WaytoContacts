@@ -11,7 +11,7 @@ public interface UserService {
 
     Optional<User> getUserById(String id);
 
-    Optional<User> updatUser(User user);
+    Optional<User> updateUser(User user);
 
     void deleteUser(String id);
 

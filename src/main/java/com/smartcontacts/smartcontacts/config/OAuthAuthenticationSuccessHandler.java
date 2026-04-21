@@ -70,7 +70,7 @@ public class OAuthAuthenticationSuccessHandler implements AuthenticationSuccessH
 
             newUser.setEnabled(true);
             newUser.setEmailVerified(true);
-            newUser.setRoleList(List.of(AppConstants.ROLE_USER));
+            newUser.setRolesList(List.of(AppConstants.ROLE_USER));
             newUser.setAbout("Account created via Google OAuth");
 
             userRepo.save(newUser);
