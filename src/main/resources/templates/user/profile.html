@@ -1,30 +1,140 @@
 <!doctype html>
-<html
-  lang="en"
-  xmlns:th="http://www.thymeleaf.org"
-  th:replace="~{base :: parent(~{::section})}"
->
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{base :: parent(~{::section})}">
+
 <head>
-  <meta charset="UTF-8" />
-  <title th:text="${loggedInUser.name} + ' | SCM'">Profile</title>
+    <meta charset="UTF-8"/>
+    <title th:text="${loggedInUser.name} + ' | Profile'">Profile</title>
 </head>
 
-<section class=" sm:pl-64 pt-20 min-h-screen">
+<section class="min-h-screen bg-gray-50">
 
-  <!-- SIDEBAR -->
-  <div th:if="${loggedInUser}">
-    <div th:replace="~{user/sidebar :: sidebar}"></div>
-  </div>
+    <!-- MOBILE TOPBAR -->
+    <div class="sm:hidden flex items-center justify-between bg-white p-4 shadow">
+        <button onclick="toggleSidebar()" class="text-gray-700 text-xl">☰</button>
+        <h1 class="font-semibold text-lg">Profile</h1>
+    </div>
 
-  <!-- MAIN CONTENT -->
-  <div class="flex justify-center items-center flex-col">
-    <h1 class="text-5xl font-bold">Profile Page</h1>
-    <p class="text-gray-600 mt-2">This is Profile page</p>
-  </div>
+    <!-- SIDEBAR -->
+    <div id="sidebar"
+         class="fixed top-0 left-0 z-40 w-64 h-screen bg-white border-r shadow transform -translate-x-full sm:translate-x-0 transition-transform duration-300">
 
-  <script>
-    console.log("Profile Page");
-  </script>
+        <div th:replace="~{user/sidebar :: sidebar}"></div>
+    </div>
+
+    <!-- OVERLAY -->
+    <div id="overlay"
+         onclick="toggleSidebar()"
+         class="fixed inset-0 bg-black bg-opacity-30 hidden sm:hidden"></div>
+
+    <!-- MAIN CONTENT -->
+    <div class="sm:ml-64 p-4 sm:p-6">
+
+        <div class="max-w-4xl mx-auto space-y-6">
+
+            <!-- PROFILE CARD -->
+            <div class="bg-white rounded-2xl shadow p-6">
+
+                <div class="flex flex-col sm:flex-row items-center sm:items-start gap-6">
+
+                    <!-- PROFILE IMAGE -->
+                    <img th:src="@{/images/default-profile.png}"
+                         class="w-28 h-28 rounded-full border-4 border-blue-100 shadow"
+                         alt="Profile">
+
+                    <!-- USER INFO -->
+                    <div class="text-center sm:text-left">
+
+                        <h2 class="text-2xl font-bold text-gray-800"
+                            th:text="${loggedInUser.name}">User Name</h2>
+
+                        <p class="text-gray-500"
+                           th:text="${loggedInUser.email}">email@gmail.com</p>
+
+                        <p class="text-gray-500 mt-1"
+                           th:text="${loggedInUser.phoneNumber}">+91XXXXXXXXXX</p>
+
+                        <div class="mt-4 flex flex-wrap gap-2 justify-center sm:justify-start">
+
+                            <span class="bg-blue-100 text-blue-600 px-3 py-1 rounded-full text-sm">
+                                Active
+                            </span>
+
+                            <span class="bg-green-100 text-green-600 px-3 py-1 rounded-full text-sm">
+                                Verified
+                            </span>
+
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- DETAILS SECTION -->
+            <div class="bg-white rounded-2xl shadow p-6">
+
+                <h3 class="text-lg font-semibold mb-4 text-gray-800">
+                    Account Details
+                </h3>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm sm:text-base">
+
+                    <div>
+                        <p class="text-gray-500">Full Name</p>
+                        <p class="font-medium" th:text="${loggedInUser.name}"></p>
+                    </div>
+
+                    <div>
+                        <p class="text-gray-500">Email</p>
+                        <p class="font-medium" th:text="${loggedInUser.email}"></p>
+                    </div>
+
+                    <div>
+                        <p class="text-gray-500">Phone</p>
+                        <p class="font-medium" th:text="${loggedInUser.phoneNumber}"></p>
+                    </div>
+
+                    <div>
+                        <p class="text-gray-500">Account ID</p>
+                        <p class="font-medium" th:text="${loggedInUser.id}"></p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- ACTION BUTTONS -->
+            <div class="flex flex-col sm:flex-row gap-3">
+
+                <a th:href="@{/profile/edit}"
+                   class="w-full sm:w-auto text-center bg-blue-600 text-white px-5 py-2 rounded-lg hover:bg-blue-700 transition">
+                    Edit Profile
+                </a>
+
+                <a th:href="@{/change-password}"
+                   class="w-full sm:w-auto text-center bg-gray-200 text-gray-700 px-5 py-2 rounded-lg hover:bg-gray-300 transition">
+                    Change Password
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
 
 </section>
+
+<!-- SCRIPT -->
+<script>
+    function toggleSidebar() {
+        const sidebar = document.getElementById("sidebar");
+        const overlay = document.getElementById("overlay");
+
+        sidebar.classList.toggle("-translate-x-full");
+        overlay.classList.toggle("hidden");
+    }
+</script>
+
 </html>
