@@ -1,5 +1,6 @@
 package com.smartcontacts.smartcontacts.entities;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -12,7 +13,8 @@ import org.springframework.security.core.userdetails.UserDetails;
 
 @Entity
 @Table(name = "users")
-@Data
+@Getter
+@Setter
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
@@ -40,14 +42,20 @@ public class User implements UserDetails {
 
     private String phoneNumber;
 
-    @Getter(value = AccessLevel.NONE)
-    // account info
+    // 🔐 Account status
+    @Getter(AccessLevel.NONE)
+    @Builder.Default
     private boolean enabled = true;
+
+    @Builder.Default
     private boolean emailVerified = false;
+
+    @Builder.Default
     private boolean phoneVerified = false;
 
-    // FIXED ENUM
-    @Enumerated(value = EnumType.STRING)
+    // 🔐 OAuth Provider
+    @Builder.Default
+    @Enumerated(EnumType.STRING)
     private Providers provider = Providers.SELF;
 
     private String providerId;
@@ -55,30 +63,41 @@ public class User implements UserDetails {
     @Column(name = "provider_user_id")
     private String providerUserId;
 
+    // 🔗 One user → many contacts
+    @Builder.Default
     @OneToMany(
             mappedBy = "user",
             cascade = CascadeType.ALL,
             fetch = FetchType.LAZY,
             orphanRemoval = true
     )
-    @Builder.Default
+    @JsonManagedReference
     private List<Contact> contacts = new ArrayList<>();
 
+    // 🔐 Roles
     @Builder.Default
     @ElementCollection(fetch = FetchType.EAGER)
     private List<String> rolesList = new ArrayList<>();
 
+    // ===============================
+    // 🔐 Spring Security Methods
+    // ===============================
+
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
-        // List of Roles (USER, ADMIN)
-        Collection<SimpleGrantedAuthority> roles = rolesList.stream().map(role -> new SimpleGrantedAuthority(role))
+        return rolesList.stream()
+                .map(SimpleGrantedAuthority::new)
                 .collect(Collectors.toList());
-        return roles;
     }
 
     @Override
     public String getUsername() {
         return this.email;
+    }
+
+    @Override
+    public String getPassword() {
+        return this.password;
     }
 
     @Override
@@ -99,18 +118,5 @@ public class User implements UserDetails {
     @Override
     public boolean isEnabled() {
         return this.enabled;
-    }
-
-    @Override
-    public String getPassword() {
-        return this.password;
-    }
-
-    public String getProviderUserId() {
-        return providerUserId;
-    }
-
-    public void setProviderUserId(String providerUserId) {
-        this.providerUserId = providerUserId;
     }
 }
