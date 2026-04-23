@@ -3,8 +3,7 @@ package com.smartcontacts.smartcontacts.config;
 import com.smartcontacts.smartcontacts.entities.Providers;
 import com.smartcontacts.smartcontacts.entities.User;
 import com.smartcontacts.smartcontacts.helpers.AppConstants;
-import com.smartcontacts.smartcontacts.controllers.repositories.UserRepo; // ✅ FIXED
-
+import com.smartcontacts.smartcontacts.controllers.repositories.UserRepo; 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -57,7 +56,7 @@ public class OAuthAuthenticationSuccessHandler implements AuthenticationSuccessH
             newUser.setName(name);
             newUser.setProfilePic(picture);
 
-            // ✅ Better handling
+            
             newUser.setPassword(null);
 
             newUser.setProvider(Providers.GOOGLE);
