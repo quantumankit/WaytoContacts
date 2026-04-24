@@ -36,21 +36,21 @@ import com.smartcontacts.smartcontacts.entities.User;
 
 public interface UserService {
 
-    // CREATE
+    
     User saveUser(User user);
 
-    // READ
+    
     Optional<User> getUserById(String id);
     Optional<User> getUserByEmail(String email);
     List<User> getAllUsers();
 
-    // UPDATE
+   
     User updateUser(User user);
 
-    // DELETE
+    
     void deleteUser(String id);
 
-    // EXIST CHECK
+    
     boolean existsById(String id);
     boolean existsByEmail(String email);
 }

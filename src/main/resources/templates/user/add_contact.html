@@ -7,13 +7,13 @@
 
 <section class="min-h-screen bg-gray-50">
 
-  <!-- MOBILE HEADER -->
+  
   <div class="sm:hidden flex items-center justify-between bg-white p-4 shadow">
     <button onclick="toggleSidebar()">☰</button>
     <h1 class="font-semibold text-lg">Add Contact</h1>
   </div>
 
-  <!-- SIDEBAR -->
+  
   <div
     id="sidebar"
     class="fixed top-0 left-0 z-40 w-64 h-screen bg-white border-r shadow transform -translate-x-full sm:translate-x-0 transition-transform duration-300"
@@ -21,17 +21,17 @@
     <div th:replace="~{user/sidebar :: sidebar}"></div>
   </div>
 
-  <!-- OVERLAY -->
+  
   <div
     id="overlay"
     onclick="toggleSidebar()"
     class="fixed inset-0 bg-black bg-opacity-30 hidden sm:hidden"
   ></div>
 
-  <!-- MAIN CONTENT -->
+ 
   <div class="sm:ml-64 min-h-screen p-4 sm:p-6">
 
-    <!-- HEADER -->
+    
     <div class="mb-6">
       <h1 class="text-2xl sm:text-3xl font-bold text-gray-800">
         Add New Contact
@@ -51,7 +51,7 @@
 
       <div class="bg-white rounded-xl shadow p-6 space-y-5">
 
-        <!-- NAME -->
+        
         <div>
           <label class="block mb-2 text-sm font-medium">Contact Name</label>
           <div class="relative">
@@ -65,7 +65,7 @@
           </div>
         </div>
 
-        <!-- EMAIL -->
+        
         <div>
           <label class="block mb-2 text-sm font-medium">Email</label>
           <div class="relative">
@@ -78,7 +78,7 @@
           </div>
         </div>
 
-        <!-- PHONE -->
+        
         <div>
           <label class="block mb-2 text-sm font-medium">Phone</label>
           <div class="relative">
@@ -91,7 +91,7 @@
           </div>
         </div>
 
-        <!-- ADDRESS -->
+        
         <div>
           <label class="block mb-2 text-sm font-medium">Address</label>
           <textarea name="address" rows="3"
@@ -99,7 +99,7 @@
             placeholder="Enter address..."></textarea>
         </div>
 
-        <!-- ABOUT -->
+       
         <div>
           <label class="block mb-2 text-sm font-medium">About</label>
           <textarea name="about" rows="2"
@@ -107,14 +107,14 @@
             placeholder="Additional info..."></textarea>
         </div>
 
-        <!-- IMAGE UPLOAD -->
+        
         <div>
           <label class="block mb-2 text-sm font-medium">Profile Picture</label>
           <input type="file" name="imageFile"
             class="w-full border rounded-lg p-2">
         </div>
 
-        <!-- FAVORITE -->
+        
         <div class="flex items-center">
           <input type="checkbox" name="favorite" class="mr-2">
           <label>Mark as Favorite</label>
@@ -122,7 +122,7 @@
 
       </div>
 
-      <!-- SUBMIT -->
+      
       <button type="submit"
         class="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg">
         Save Contact
@@ -133,7 +133,7 @@
   </div>
 </section>
 
-<!-- SIDEBAR SCRIPT -->
+
 <script>
   function toggleSidebar() {
     const sidebar = document.getElementById("sidebar");
