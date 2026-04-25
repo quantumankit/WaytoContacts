@@ -1,30 +1,35 @@
-<div
-  data-th-if="${session.message}"
-  data-th-object="$(session.message)"
-  data-th-fragment="*{'text-'+type+'-brand-strong rounded-base bg-brand-softer border border-brand-subtl'}"
-  th:fragment="messagebox"
-  class="flex p-4 mb-4 text-sm e"
-  role="alert"
+<div 
+    th:if="${session.message}" 
+    th:object="${session.message}"
+    th:fragment="messagebox"
+    class="flex items-center p-4 mb-4 text-sm rounded-lg border"
+    th:classappend="' bg-' + *{type} + '-100 text-' + *{type} + '-800 border-' + *{type} + '-300'"
+    role="alert"
 >
-  <svg
-    class="w-4 h-4 me-2 shrink-0"
-    xmlns="http://www.w3.org/2000/svg"
-    fill="none"
-    viewBox="0 0 24 24"
-  >
-    <path
-      stroke="currentColor"
-      stroke-width="2"
-      d="M10 11h2v5m-2 0h4m-2.5-8.5h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
-    />
-  </svg>
 
-  <spn class="sr-only"> Info </span>
+    <!-- ICON -->
+    <svg 
+        class="w-4 h-4 me-2 shrink-0"
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+    >
+        <path
+            stroke="currentColor"
+            stroke-width="2"
+            d="M10 11h2v5m-2 0h4m-2.5-8.5h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
+        />
+    </svg>
 
-  <div>
-    <span data-th-text="*{content}"></span>
-    
-  </div>
+    <!-- SCREEN READER TEXT -->
+    <span class="sr-only">Info</span>
 
-  <th:block th:text="${@SessionHelper.removeMessage()}"></th:block>
+    <!-- MESSAGE CONTENT -->
+    <div>
+        <span th:text="*{content}"></span>
+    </div>
+
+    <!-- REMOVE MESSAGE FROM SESSION -->
+    <th:block th:text="${@SessionHelper.removeMessage()}"></th:block>
+
 </div>
