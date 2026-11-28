@@ -1,4 +1,3 @@
-
 package com.smartcontacts.smartcontacts.controllers.services;
 
 import java.util.List;
@@ -8,21 +7,19 @@ import com.smartcontacts.smartcontacts.entities.User;
 
 public interface UserService {
 
-    
     User saveUser(User user);
 
-    
     Optional<User> getUserById(String id);
-    Optional<User> getUserByEmail(String email);
+
+    User getUserByEmail(String email);
+
     List<User> getAllUsers();
 
-   
-    User updateUser(User user);
+    Optional<User> updateUser(User user);
 
-    
     void deleteUser(String id);
 
-    
-    boolean existsById(String id);
-    boolean existsByEmail(String email);
+    boolean isUserExist(String userId);
+
+    boolean isUserExistingByEmail(String email);
 }
