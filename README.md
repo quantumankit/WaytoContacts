@@ -136,7 +136,7 @@ This project is licensed under the **MIT License**.
 ## 👨‍💻 Author
 
 **Ankit Kumar**  
-🔗 GitHub: https://github.com/ankitraj805173  
+🔗 GitHub: https://github.com/quantumankit
 
 ---
 
